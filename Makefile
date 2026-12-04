@@ -5,9 +5,9 @@ CC      = gcc
 CFLAGS  = -Wall -Wextra -Iinclude -Isrc
 LDFLAGS = -Llib -Wl,-rpath,'$$ORIGIN/../lib'
 LDLIBS  = -libge -lm
-COMUM   = src/geo.c src/cache.c
+COMUM   = src/geo.c src/cache.c src/grafo.c
 
-QUESTOES = q1 q2 q3
+QUESTOES = q1 q2 q3 q5
 
 .PHONY: all clean teste cache-nordeste cache-brasil questoes $(QUESTOES)
 
