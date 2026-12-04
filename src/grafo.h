@@ -28,6 +28,9 @@ double pesoAresta(const Grafo *g, int u, int v);
 /* BFS. Preenche pai[] e retorna 1 se chegou ao destino. */
 int bfs(const Grafo *g, int origem, int destino, int pai[]);
 
+/* Dijkstra. Preenche dist[] e pai[] para todos os vertices. */
+void dijkstra(const Grafo *g, int origem, double dist[], int pai[]);
+
 /*
  * Monta o caminho origem -> destino seguindo pai[] de tras para frente.
  * Retorna a quantidade de vertices escritos em caminho[].

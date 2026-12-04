@@ -1,5 +1,6 @@
 #include "grafo.h"
 
+#include <float.h>
 #include <stdlib.h>
 
 #include "geo.h"
@@ -82,6 +83,33 @@ int bfs(const Grafo *g, int origem, int destino, int pai[]) {
   free(visitado);
   free(fila);
   return achou;
+}
+
+void dijkstra(const Grafo *g, int origem, double dist[], int pai[]) {
+  int *fechado = calloc(g->n, sizeof(int));
+  for (int v = 0; v < g->n; v++) {
+    dist[v] = DBL_MAX; /* "infinito": ainda nao alcancado */
+    pai[v] = -1;
+  }
+  dist[origem] = 0;
+
+  for (int passo = 0; passo < g->n; passo++) {
+    /* Escolhe o vertice aberto com a menor distancia. */
+    int u = -1;
+    for (int v = 0; v < g->n; v++)
+      if (!fechado[v] && (u == -1 || dist[v] < dist[u])) u = v;
+    if (dist[u] == DBL_MAX) break; /* o resto e inalcancavel */
+    fechado[u] = 1;
+
+    /* Relaxa as arestas de u. */
+    for (Aresta *a = g->adj[u]; a; a = a->prox) {
+      if (dist[u] + a->peso < dist[a->destino]) {
+        dist[a->destino] = dist[u] + a->peso;
+        pai[a->destino] = u;
+      }
+    }
+  }
+  free(fechado);
 }
 
 int montarCaminho(const int pai[], int destino, int caminho[]) {
