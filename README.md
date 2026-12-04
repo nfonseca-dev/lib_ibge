@@ -4,18 +4,34 @@ Esta pasta contém uma biblioteca em C para consultar municípios brasileiros us
 
 ## Conteúdo
 
-- `src/`: código-fonte e cabeçalho da biblioteca;
+- `include/`: cabeçalho público da biblioteca (`ibge_api.h`);
+- `lib/`: biblioteca compilada (`libibge.so`);
 - `sample/`: exemplo de programa que utiliza a biblioteca;
-- `docs/`: instruções de uso, fluxogramas e descrição da atividade;
-- `Makefile`: comandos para compilar o projeto;
-- `biblioteca_ibge.zip`: pacote compactado da biblioteca.
+- `src/`: código do grupo — módulos compartilhados (`geo`, `cache`, `grafo`), gerador de cache e um programa por questão (`q1.c` … `q8.c`);
+- `tests/`: teste do Haversine com o exemplo do enunciado;
+- `data/`: cache de coordenadas (`municipios.csv`) gerado com a biblioteca;
+- `saida/`: pontos da rota da questão 8 (`q8_rota.csv`, para o Google My Maps);
+- `docs/`: instruções de uso, fluxogramas, descrição da atividade e resultados;
+- `Makefile`: comandos para compilar e executar.
 
-Para mais informações, consulte os arquivos dentro de `docs/`.
+## Como executar
+
+```bash
+make                 # compila tudo em build/
+make teste           # confere o Haversine (Natal x Pau dos Ferros = 326,38 km)
+make cache-nordeste  # gera data/municipios.csv com RN, PB e CE
+make cache-brasil    # completa o cache com todos os municípios (demora horas)
+make q1              # executa uma questão (q1, q2, q3, q5, q6, q7, q8)
+make questoes        # executa todas
+```
+
+A questão 1 consulta a API diretamente. As questões 2 a 7 leem o cache, pois cada `ibgeBuscarMunicipio` faz duas requisições HTTP. O cache já está pronto em `data/municipios.csv`. Se o gerador for interrompido, basta rodar de novo: ele pula os municípios que já estão no arquivo.
 
 ## Ordem de leitura
 
 1. `docs/COMO_USAR.md`: explica como compilar, instalar e utilizar a biblioteca IBGE em um programa C.
 2. `docs/atividade.md`: apresenta a atividade proposta, suas regras e os exercícios envolvendo municípios, grafos e rotas.
+3. `docs/RESULTADOS.md`: saídas de cada questão e decisões tomadas (base para o relatório).
 
 ## Aulas Gravadas
 
