@@ -7,9 +7,11 @@ LDFLAGS = -Llib -Wl,-rpath,'$$ORIGIN/../lib'
 LDLIBS  = -libge -lm
 COMUM   = src/geo.c src/cache.c
 
-.PHONY: all clean teste cache-nordeste cache-brasil
+QUESTOES = q1
 
-all: build/gerar_cache build/teste_geo
+.PHONY: all clean teste cache-nordeste cache-brasil questoes $(QUESTOES)
+
+all: $(addprefix build/,$(QUESTOES) gerar_cache teste_geo)
 
 build/%: src/%.c $(COMUM) src/*.h
 	mkdir -p build saida
@@ -30,6 +32,12 @@ cache-nordeste: build/gerar_cache
 # Cache com todos os municipios (necessario para a questao 7).
 cache-brasil: build/gerar_cache
 	./build/gerar_cache
+
+# make q1, make q2, ... compilam e executam a questao.
+$(QUESTOES): %: build/%
+	./build/$@
+
+questoes: $(QUESTOES)
 
 clean:
 	rm -rf build
