@@ -7,7 +7,7 @@ LDFLAGS = -Llib -Wl,-rpath,'$$ORIGIN/../lib'
 LDLIBS  = -libge -lm
 COMUM   = src/geo.c src/cache.c src/grafo.c
 
-QUESTOES = q1 q2 q3 q5 q6
+QUESTOES = q1 q2 q3 q5 q6 q7
 
 .PHONY: all clean teste cache-nordeste cache-brasil questoes $(QUESTOES)
 
