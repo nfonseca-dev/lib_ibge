@@ -1,29 +1,42 @@
-# Compilacao dos programas da atividade.
+# Compilacao da atividade.
 # Os executaveis vao para build/ e encontram lib/libibge.so via rpath.
 
 CC      = gcc
 CFLAGS  = -Wall -Wextra -Iinclude -Isrc
 LDFLAGS = -Llib -Wl,-rpath,'$$ORIGIN/../lib'
 LDLIBS  = -libge -lm
-COMUM   = src/geo.c src/cache.c src/grafo.c
 
 QUESTOES = q1 q2 q3 q5 q6 q7 q8
 
-.PHONY: all clean teste cache-nordeste cache-brasil questoes $(QUESTOES)
+.PHONY: all run clean teste cache-nordeste cache-brasil $(QUESTOES)
 
-all: $(addprefix build/,$(QUESTOES) gerar_cache teste_geo)
+all: build/main build/gerar_cache build/teste_geo
 
-build/%: src/%.c $(COMUM) src/*.h
+# Programa principal: todos os algoritmos estao em main.c.
+build/main: main.c
 	mkdir -p build saida
-	$(CC) $(CFLAGS) $< $(COMUM) $(LDFLAGS) $(LDLIBS) -o $@
+	$(CC) $(CFLAGS) main.c $(LDFLAGS) $(LDLIBS) -o $@
 
-build/teste_geo: tests/teste_geo.c $(COMUM)
+# Ferramenta que gera data/municipios.csv consultando a API.
+build/gerar_cache: src/gerar_cache.c src/cache.c
 	mkdir -p build
-	$(CC) $(CFLAGS) $< $(COMUM) $(LDFLAGS) $(LDLIBS) -o $@
+	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o $@
+
+build/teste_geo: tests/teste_geo.c src/geo.c
+	mkdir -p build
+	$(CC) $(CFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o $@
 
 # Confere o Haversine com o exemplo do enunciado (Natal x Pau dos Ferros).
 teste: build/teste_geo
 	./build/teste_geo
+
+# Executa todas as questoes.
+run: build/main
+	./build/main
+
+# make q1, make q6, ... executam so aquela questao.
+$(QUESTOES): build/main
+	./build/main $(subst q,,$@)
 
 # Cache so com RN (24), PB (25) e CE (23).
 cache-nordeste: build/gerar_cache
@@ -32,12 +45,6 @@ cache-nordeste: build/gerar_cache
 # Cache com todos os municipios (necessario para a questao 7).
 cache-brasil: build/gerar_cache
 	./build/gerar_cache
-
-# make q1, make q2, ... compilam e executam a questao.
-$(QUESTOES): %: build/%
-	./build/$@
-
-questoes: $(QUESTOES)
 
 clean:
 	rm -rf build
