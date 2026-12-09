@@ -12,7 +12,7 @@ Saídas obtidas em 03/12/2026 com `make questoes`, usando o cache `data/municipi
 
 | Item | Decisão |
 | --- | --- |
-| Grafo | Lista de adjacência (`src/grafo.c`); arestas criadas comparando todos os pares de municípios |
+| Grafo | Lista de adjacência (`main.c`); arestas criadas comparando todos os pares de municípios |
 | Q2 | Vetor de pares município–distância ordenado com `qsort`; Pau dos Ferros excluído pelo código |
 | Q5 | BFS (menor número de trechos) com vetor `pai` para reconstruir o caminho |
 | Q6 | Dijkstra com vetor: a cada passo escolhe o vértice aberto de menor distância (O(V²), suficiente para 574 vértices). Se não houver rota, o limite é aumentado de 1 em 1 km até existir |
